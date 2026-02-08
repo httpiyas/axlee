@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Axle 💙</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #cce7ff, #e6f2ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            max-width: 80%;
+        }
+
+        h1 {
+            color: #4a90e2;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .rabbits {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        button {
+            font-size: 1.2em;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background-color: #4a90e2;
+            color: white;
+            margin-right: 20px;
+            position: relative;
+        }
+
+        #noBtn {
+            background-color: #ffb6c1;
+            color: #333;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                max-width: 95%;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .rabbits {
+                font-size: 2em;
+            }
+
+            button {
+                font-size: 1em;
+                padding: 10px 20px;
+            }
+
+            #yesBtn {
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="rabbits">🐰💙🐰</div>
+    <h1>Will you be my Valentine, <br>Axle?</h1>
+
+    <button id="yesBtn" onclick="goToLetter()">Yes 💖</button>
+    <button id="noBtn" onclick="moveNo()">No 😅</button>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="tahanan.mp3" preload="auto" loop style="display:none;"></audio>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const music = document.getElementById("bgMusic");
+    let noCount = 0;
+
+    function moveNo() {
+        noCount++;
+        if (noCount >= 20) {
+            noBtn.style.display = 'none';
+            return;
+        }
+
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function playMusic() {
+        music.play()
+        .then(() => {
+            // Autoplay started successfully!
+            console.log("Music started playing.");
+        })
+        .catch(error => {
+            // Autoplay was prevented. Show a message or a button to start manually.
+            console.error("Autoplay prevented:", error);
+            alert("Autoplay is disabled in your browser. Please click somewhere on the page to enable audio.");
+        });
+    }
+
+    function goToLetter() {
+        noBtn.style.display = 'none';
+
+        document.body.innerHTML = `
+            <div style="
+                height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(135deg, #cce7ff, #e6f2ff);
+                font-family: 'Comic Sans MS', cursive;
+            ">
+                <div style="
+                    background: white;
+                    padding: 50px;
+                    border-radius: 25px;
+                    max-width: 520px;
+                    text-align: center;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                ">
+                    <h2 style="color:#4a90e2;">💌 For Axle 💌</h2>
+                    <p style="font-size:18px; color:#333;">
+                       hi, my wife. miss u, pakiss na
+                    </p>
+                     <p style="margin-top:25px; font-weight:bold;">
+                        — From Loki 🐰💙
+                    </p>
+                    <button id="playBtn" onclick="playMusic()">Play Audio 🎵</button>
+                </div>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
